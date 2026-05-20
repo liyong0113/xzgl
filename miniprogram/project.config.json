@@ -1,0 +1,10 @@
+{
+  "appid": "touristappid",
+  "projectname": "runmin-salary-miniprogram",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true
+  }
+}

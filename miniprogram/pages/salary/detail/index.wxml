@@ -1,0 +1,54 @@
+<view class="page" wx:if="{{salary}}">
+  <view class="card">
+    <view class="row"><text>薪资月份</text><text>{{salary.salary_month}}</text></view>
+    <view class="row"><text>护工姓名</text><text>{{salary.worker_name}}</text></view>
+    <view class="row"><text>状态</text><text class="tag">{{statusText[salary.status]}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">出勤信息</view>
+    <view class="row"><text>出勤天数</text><text>{{salary.attendance_days}}</text></view>
+    <view class="row"><text>请假天数</text><text>{{salary.leave_days}}</text></view>
+    <view class="row"><text>旷工天数</text><text>{{salary.absent_days}}</text></view>
+    <view class="row"><text>加班天数</text><text>{{salary.overtime_hours}}</text></view>
+    <view class="row"><text>加班日期</text><text>{{salary.overtime_dates || '-'}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">服务绩效</view>
+    <view class="row"><text>长者服务绩效提成</text><text>¥{{salary.service_commission}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">奖扣信息</view>
+    <view class="row"><text>奖励金额</text><text>¥{{salary.reward_amount}}</text></view>
+    <view class="muted">{{salary.reward_reason}}</view>
+    <view class="row"><text>扣款金额</text><text>¥{{salary.deduction_amount}}</text></view>
+    <view class="muted">{{salary.deduction_reason}}</view>
+    <view class="row"><text>五险一金个人缴纳</text><text>¥{{salary.social_security_amount}}</text></view>
+    <view class="row"><text>五险一金公司缴纳</text><text>¥{{salary.company_social_security_amount}}</text></view>
+    <view class="row"><text>其他扣款</text><text>¥{{salary.other_deduction_amount}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">其他明细</view>
+    <view class="row" wx:for="{{salary.items}}" wx:key="id"><text>{{item.item_name}}（{{item.item_type === 'income' ? '收入' : '扣款'}}）</text><text>¥{{item.amount}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">薪资汇总</view>
+    <view class="row"><text>税前工资</text><text>¥{{salary.gross_amount}}</text></view>
+    <view class="row"><text>实发工资</text><text class="money">¥{{salary.net_amount}}</text></view>
+  </view>
+  <view class="card">
+    <view class="title">时间与反馈</view>
+    <view class="row"><text>发布时间</text><text>{{salary.published_at || '-'}}</text></view>
+    <view class="row"><text>确认时间</text><text>{{salary.confirmed_at || '-'}}</text></view>
+    <view class="row"><text>反馈时间</text><text>{{salary.feedback_at || '-'}}</text></view>
+    <view class="row"><text>发放时间</text><text>{{salary.paid_at || '-'}}</text></view>
+    <view class="muted">我的疑问：{{salary.worker_feedback || '无'}}</view>
+    <view class="muted">后台回复：{{salary.feedback_reply || '无'}}</view>
+  </view>
+  <view class="card" wx:if="{{salary.status === 'published'}}">
+    <button type="primary" bindtap="confirmSalary">确认无误</button>
+    <button class="btn" bindtap="feedback">我有疑问</button>
+  </view>
+  <view class="card muted" wx:elif="{{salary.status === 'feedback'}}">已提交疑问，等待处理</view>
+  <view class="card muted" wx:elif="{{salary.status === 'confirmed'}}">已确认</view>
+  <view class="card muted" wx:elif="{{salary.status === 'paid'}}">已发放</view>
+</view>

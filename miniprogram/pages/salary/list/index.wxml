@@ -1,0 +1,10 @@
+<view class="page">
+  <view wx:for="{{rows}}" wx:key="id" class="card" bindtap="open" data-id="{{item.id}}">
+    <view class="row"><text>{{item.salary_month}} 薪资</text><text class="tag">{{statusText[item.status]}}</text></view>
+    <view class="money">实发工资 ¥{{item.net_amount}}</view>
+    <view class="muted">发布时间：{{item.published_at || '-'}}</view>
+    <view class="muted">发放时间：{{item.paid_at || '-'}}</view>
+    <button size="mini" class="btn">查看详情</button>
+  </view>
+  <view wx:if="{{!rows.length}}" class="card muted">暂无已发布薪资</view>
+</view>

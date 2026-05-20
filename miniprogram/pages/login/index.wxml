@@ -1,0 +1,23 @@
+<view class="login-page">
+  <view class="logo-area">
+    <text class="logo-text">润民薪资</text>
+  </view>
+
+  <view class="form-area">
+    <view class="form-card">
+      <input class="input" value="{{phone}}" placeholder="请输入手机号" type="number" maxlength="11" bindinput="onPhone" />
+      <input class="input input-last" value="{{password}}" placeholder="请输入密码" password bindinput="onPassword" />
+      <button class="login-btn" bindtap="login">登 录</button>
+    </view>
+  </view>
+
+  <view class="bottom-area">
+    <view class="booking-entry" bindtap="goBooking">
+      <text>我要预约上门服务</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="phone-entry" bindtap="callService">
+      <text>客服电话：19308520113</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f7f6;
+  color: #17212b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+button, input, textarea { font: inherit; }
+.shell { min-height: 100vh; max-width: 520px; margin: 0 auto; padding: 18px 14px 86px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.title { font-size: 24px; font-weight: 800; margin: 0; }
+.subtitle { color: #65717f; font-size: 14px; margin-top: 6px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.row { display: flex; justify-content: space-between; gap: 18px; padding: 10px 0; border-bottom: 1px solid #edf2f7; }
+.row:last-child { border-bottom: 0; }
+.label { color: #65717f; flex: 0 0 auto; }
+.value { text-align: right; overflow-wrap: anywhere; }
+.money { color: #0f766e; font-size: 30px; font-weight: 800; margin: 10px 0; }
+.tag { display: inline-flex; align-items: center; border-radius: 999px; background: #dff7ef; color: #08765f; padding: 4px 10px; font-size: 13px; }
+.btn { width: 100%; height: 44px; border: 0; border-radius: 8px; background: #0f766e; color: white; font-weight: 700; }
+.btn.secondary { background: #edf2f7; color: #17212b; }
+.btn.danger { background: #b42318; }
+.input, .textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 10px; background: #fff; }
+.textarea { min-height: 120px; resize: vertical; }
+.tabs {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(520px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab { text-align: center; padding: 13px 0; color: #65717f; text-decoration: none; }
+.tab.router-link-active { color: #0f766e; font-weight: 800; }
+.empty { color: #65717f; text-align: center; padding: 32px 0; }
+.actions { display: grid; gap: 10px; margin-top: 12px; }

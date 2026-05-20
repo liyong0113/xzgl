@@ -1,0 +1,25 @@
+.DS_Store
+node_modules/
+dist/
+
+# Local and production secrets. Keep examples only.
+.env
+.env.*
+!.env.example
+!.env.production.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+!backend/.env.production.example
+admin-web/.env
+admin-web/.env.*
+!admin-web/.env.example
+worker-h5/.env
+worker-h5/.env.*
+!worker-h5/.env.example
+
+# Runtime and local scratch files
+*.log
+.pm2/
+.scratch*/
+outputs/

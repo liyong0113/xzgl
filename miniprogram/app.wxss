@@ -1,0 +1,10 @@
+page { background: #f5f7fb; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.page { padding: 24rpx; }
+.card { background: #fff; border-radius: 12rpx; padding: 28rpx; margin-bottom: 20rpx; border: 1rpx solid #e5e7eb; }
+.title { font-size: 36rpx; font-weight: 700; margin-bottom: 16rpx; }
+.muted { color: #6b7280; font-size: 26rpx; }
+.row { display: flex; justify-content: space-between; gap: 20rpx; padding: 12rpx 0; border-bottom: 1rpx solid #f1f5f9; }
+.row:last-child { border-bottom: 0; }
+.money { color: #0f766e; font-size: 40rpx; font-weight: 700; }
+.btn { margin-top: 20rpx; }
+.tag { display: inline-block; padding: 6rpx 14rpx; border-radius: 999rpx; background: #e0f2fe; color: #0369a1; font-size: 24rpx; }

@@ -1,0 +1,41 @@
+.git/
+.DS_Store
+
+# Dependencies and build output must be generated on the server.
+node_modules/
+dist/
+
+# Never overwrite production environment files.
+.env
+backend/.env
+admin-web/.env
+worker-h5/.env
+
+# Local-only files.
+*.log
+.pm2/
+.scratch*/
+outputs/
+.git/
+.DS_Store
+
+# 不上传依赖和构建产物，服务器自己 npm install / npm run build
+node_modules/
+dist/
+
+# 不上传环境配置，防止覆盖服务器数据库密码、端口、JWT
+.env
+.env.*
+backend/.env
+backend/.env.*
+admin-web/.env
+admin-web/.env.*
+worker-h5/.env
+worker-h5/.env.*
+
+# 本地临时文件
+*.log
+.pm2/
+.scratch*/
+outputs/
+
